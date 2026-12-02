@@ -421,3 +421,9 @@ body.board-body {
   .board-met, .board-meta { gap: 12px; }
   .board-exit { display: none; }
 }
+
+/* 五心书架：五行按可用高度均分，窗口矮时不会把最后一行裁掉 */
+.bwuxin { grid-template-rows: repeat(5, minmax(0, 1fr)); align-content: stretch; gap: 7px; }
+.bw-row { padding: 6px 11px; min-height: 0; }
+.bw-row .xin { width: 30px; height: 30px; font-size: 13.5px; }
+.bw-row .info b { font-size: 13px; }
