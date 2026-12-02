@@ -39,3 +39,20 @@
   .notices-layout { grid-template-columns: 1fr; gap: 24px; }
   .notice-side { position: static; }
 }
+
+/* ===========================================================
+   细节打磨：公告页
+   =========================================================== */
+
+/* 公告卡：贴地一层影，置顶那条左侧的赭石线加一点渐隐 */
+.notice-post { box-shadow: var(--shadow-1); transition: box-shadow .18s var(--ease); }
+.notice-post:hover { box-shadow: var(--shadow-2); }
+.notice-post.pinned { border-left-color: var(--clay); box-shadow: inset 3px 0 0 -1px rgba(181,86,47,.25), var(--shadow-1); }
+
+/* 侧栏两张卡：标题左侧一小段线，与首页区块呼应 */
+.rules-card h2, .contact-card h2 { position: relative; padding-left: 10px; }
+.rules-card h2::before, .contact-card h2::before {
+  content: ""; position: absolute; left: 0; top: .35em; bottom: .35em; width: 2px;
+  border-radius: 2px; background: var(--green); opacity: .55;
+}
+.rules-card, .contact-card { box-shadow: var(--shadow-1); }

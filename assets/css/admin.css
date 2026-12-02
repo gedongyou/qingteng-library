@@ -223,3 +223,31 @@ table.data .title-cell small { display: block; color: var(--ink-3); font-size: 1
   .scan-input { height: 46px; font-size: 16px; }
   .pager { padding: 10px 0; }
 }
+
+/* ===========================================================
+   细节打磨：后台
+   =========================================================== */
+
+/* 侧栏当前项：右缘一道浅色内光，让高亮块有厚度 */
+.admin-nav a.on { box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.16); }
+
+/* 面板与统计卡：统一贴地阴影，悬停抬一点 */
+.panel { box-shadow: var(--shadow-1); }
+.kpi { box-shadow: var(--shadow-1); transition: box-shadow .18s var(--ease), transform .18s var(--ease); }
+.kpi:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+
+/* 分类条形图：轨道再浅一档，填充带一点高光 */
+.cat-bar .track { background: #f0f3f0; box-shadow: inset 0 1px 1px rgba(16,24,20,.04); }
+.cat-bar .fill { box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+/* 顶栏底部一条渐变细线，与前台页头呼应 */
+.admin-top { position: sticky; }
+.admin-top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, #e2e7e3 15%, #e2e7e3 85%, transparent);
+  pointer-events: none;
+}
+
+/* 表格行悬停时行首浮出一点墨绿 */
+table.data tbody tr { transition: background .14s; }
+table.data tbody tr:hover { background: #f9fbfa; }

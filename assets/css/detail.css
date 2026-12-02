@@ -96,3 +96,35 @@
   .stock-panel { padding: 14px; }
   .meta-table { grid-template-columns: 1fr; }
 }
+
+/* ===========================================================
+   细节打磨：详情页
+   =========================================================== */
+
+/* 封面：贴地阴影 + 一圈内描边，像真书压在纸上 */
+.detail-cover { box-shadow: var(--shadow-2); }
+.detail-cover::before {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  box-shadow: inset 0 0 0 1px rgba(16,24,20,.06);
+  pointer-events: none;
+}
+
+/* 馆藏进度条：圆角、渐变，空位留一道浅痕 */
+.stock-bars i { border-radius: 4px; height: 8px; }
+.stock-bars i.on { background: linear-gradient(180deg, #2f7c62, var(--green)); }
+.stock-bars i.busy { background: linear-gradient(180deg, #e6ece8, #dde5e0); }
+
+/* 库存面板：左上一条淡色竖线，呼应区块标题 */
+.stock-panel { position: relative; box-shadow: var(--shadow-1); }
+.stock-panel::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px;
+  background: linear-gradient(180deg, var(--green), transparent);
+  border-radius: 2px;
+}
+
+/* 副本小条：悬停时抬起半像素，条码用等宽更清楚 */
+.copy-chip { transition: transform .16s var(--ease), box-shadow .16s var(--ease), border-color .16s; }
+.copy-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow-1); }
+
+/* 信息表：去掉最后一行多余的分隔线 */
+.meta-table div:last-child { border-bottom: 0; }

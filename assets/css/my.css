@@ -95,3 +95,35 @@
   .res-item { grid-template-columns: 1fr; }
   .res-ops { flex-wrap: wrap; }
 }
+
+/* ===========================================================
+   细节打磨：我的书房
+   =========================================================== */
+
+/* 顶部四个小统计：数字大、标签小，卡片贴地一层影 */
+.my-stats .stat { box-shadow: var(--shadow-1); transition: box-shadow .18s var(--ease), transform .18s var(--ease); }
+.my-stats .stat:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.my-stats .stat b { letter-spacing: -.02em; }
+
+/* 借阅卡：左侧一道状态色竖条，逾期变赭红 */
+.loan { position: relative; overflow: hidden; box-shadow: var(--shadow-1);
+  transition: box-shadow .18s var(--ease), border-color .18s; }
+.loan::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--green); opacity: .18;
+}
+.loan:hover { box-shadow: var(--shadow-2); }
+.loan.overdue::before { background: var(--danger); opacity: .55; }
+
+/* 小封面：与详情页同一套描边 */
+.loan .mini-cover { box-shadow: 0 1px 2px rgba(16,24,20,.10), 0 3px 8px -3px rgba(16,24,20,.16); }
+.loan .mini-cover::after {
+  content: ""; position: absolute; inset: 0; border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(16,24,20,.08); pointer-events: none;
+}
+
+/* 标签页：选中项下沿加一道渐隐的粗线 */
+.tabs button[aria-selected="true"] {
+  border-image: linear-gradient(90deg, var(--green), #58a184) 1;
+  border-bottom-width: 2px;
+}

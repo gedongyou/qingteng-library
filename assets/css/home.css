@@ -271,3 +271,48 @@
 @media (max-width: 520px) {
   .wuxin-grid { grid-template-columns: 1fr; }
 }
+
+/* ===========================================================
+   细节打磨：首屏
+   =========================================================== */
+
+/* 眉标前的短横线，给标题一个起手 */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before {
+  content: ""; width: 22px; height: 1px; background: var(--green); opacity: .5;
+}
+
+/* 主标题里若出现强调词，用赭石下划线而不是变红 */
+.hero h1 em { font-style: normal; color: var(--green);
+  background: linear-gradient(transparent 72%, rgba(31,93,76,.12) 0); }
+
+/* 首屏右侧数据卡：顶部一条墨绿渐变边，像装订线 */
+.hero-card { position: relative; overflow: hidden; box-shadow: var(--shadow-1); }
+.hero-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), #367f66 45%, var(--gold));
+  opacity: .85;
+}
+.hero-card { padding-top: 23px; }
+
+/* 四项数据：数字与单位分开，数字略缩字距 */
+.stat-grid dd { letter-spacing: -.03em; }
+.stat-grid dd small { font-size: 12.5px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; margin-left: 3px; font-family: var(--sans); }
+.stat-grid > div { transition: background .18s; }
+.stat-grid > div:hover { background: #fbfdfc; }
+
+/* 区块标题：左侧一小段墨绿竖条 */
+.sec-head h2 { position: relative; padding-left: 13px; }
+.sec-head h2::before {
+  content: ""; position: absolute; left: 0; top: .38em; bottom: .34em; width: 3px;
+  border-radius: 2px; background: linear-gradient(180deg, var(--green), #58a184);
+}
+.sec-head.center h2 { padding-left: 0; }
+.sec-head.center h2::before { display: none; }
+
+/* 分类格编号：悬停时从淡到实 */
+.cat-item .code { transition: color .2s, transform .2s var(--ease); }
+.cat-item:hover .code { color: rgba(31,93,76,.22); transform: translateY(-1px); }
+
+/* 借阅流程的步骤序号用衬线体，像书页上的页码 */
+.flow-step .n, .step .n { font-family: var(--serif); }

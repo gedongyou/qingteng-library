@@ -137,3 +137,25 @@ mark { background: #e8f5ee; color: #17493c; padding: 0 2px; border-radius: 3px; 
   .wb-chip { font-size: 12.5px; padding: 5px 9px 5px 6px; }
   .wb-chip em { display: none; }
 }
+
+/* ===========================================================
+   细节打磨：检索页
+   =========================================================== */
+
+/* 页头压一条渐变底，与首页首屏呼应 */
+.page-head { background: linear-gradient(180deg, #ffffff, #fbfcfb); }
+
+/* 侧栏分类：选中项左侧加一条 2px 墨绿，比整块底色更克制 */
+.cat-nav a { position: relative; }
+.cat-nav a.on::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px;
+  border-radius: 2px; background: var(--green);
+}
+.cat-nav a.on { padding-left: 12px; }
+
+/* 命中词高亮：加一道极浅的下沿，像荧光笔压过 */
+mark { background: linear-gradient(180deg, transparent 55%, #d7ecdf 55%); border-radius: 2px; }
+
+/* 「只看在架」这类小胶囊，悬停时轻微抬起 */
+.chip { transition: border-color .15s, color .15s, background .15s, transform .12s var(--ease); }
+.chip:hover { transform: translateY(-1px); }
